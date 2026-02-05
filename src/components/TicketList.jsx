@@ -1,13 +1,10 @@
-import { updateStatus } from "./api";
 
-function TicketList({ tickets, refresh }) {
-  const changeStatus = async (id, status) => {
-    await updateStatus(id, status);
-    refresh();
-  };
+import "./TicketForm.css";
 
+
+function TicketList({ tickets, updateStatus }) {
   return (
-    <table>
+    <table className="ticket-table">
       <thead>
         <tr>
           <th>ID</th>
@@ -20,17 +17,21 @@ function TicketList({ tickets, refresh }) {
       </thead>
 
       <tbody>
-        {tickets.map(t => (
+        {tickets.map((t) => (
           <tr key={t.id}>
             <td>{t.id}</td>
             <td>{t.customerName}</td>
             <td>{t.category}</td>
-            <td>{t.status}</td>
+            <td className={`status ${t.status.toLowerCase()}`}>
+              {t.status}
+            </td>
             <td>{new Date(t.createdAt).toLocaleString()}</td>
             <td>
               <select
                 value={t.status}
-                onChange={e => changeStatus(t.id, e.target.value)}
+                onChange={(e) =>
+                  updateStatus(t.id, e.target.value)
+                }
               >
                 <option>Open</option>
                 <option>In Progress</option>

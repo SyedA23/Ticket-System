@@ -1,26 +1,15 @@
-import { useEffect, useState } from "react";
-import { getTickets } from "./api";
-import TicketForm from "./TicketForm";
-import TicketList from "./TicketList";
+import TicketForm from "./components/TicketForm";
+import TicketList from "./components/TicketList";
+import useTickets from "./hooks/useTickets";
 
 function App() {
-  const [tickets, setTickets] = useState([]);
-
-  const fetchTickets = async () => {
-    const res = await getTickets();
-    setTickets(res.data);
-  };
-
-  useEffect(() => {
-    fetchTickets();
-  }, []);
+  const { tickets, addTicket, updateStatus } = useTickets();
 
   return (
-    <>
-      <h2>Customer Support Ticket System</h2>
-      <TicketForm refresh={fetchTickets} />
-      <TicketList tickets={tickets} refresh={fetchTickets} />
-    </>
+    <main className="app-container">
+      <TicketForm addTicket={addTicket} />
+      <TicketList tickets={tickets} updateStatus={updateStatus} />
+    </main>
   );
 }
 
